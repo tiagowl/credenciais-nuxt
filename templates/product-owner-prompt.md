@@ -45,7 +45,18 @@ Como Product Owner, preciso que você:
 ### Para Análise de Requisitos
 ```
 Analise os seguintes requisitos e crie user stories detalhadas:
-[Inserir requisitos aqui]
+- sistema web de gerenciamento de chaves;
+- crud de conjuntos de chaves;
+- crud de chaves ligadas a um conjunto, com nome e valor da chave;
+- poder copiar valor da chave para clipboard;
+- poder gerar chave aleatória para o valor da chave;
+- importar chaves atraves de um arquivo .env dentro de um conjunto;
+- exportar chaves de um conjunto para arquivo .env;
+- pesquisar chaves por nome;
+- o sistema sera feito com nuxt 4, pinia e tailwind;
+- para interagir com o banco de dados usar a api routes do nuxt com prisma orm;
+- o codigo relacionado ao backend deve estar na pasta ./src/frontend/server, organizado em modulos, cada modulo tera controller, service, schemas e types, na api routes validar os dados com os schemas e executar o controller;
+- o visual do sistema deve ser bonito, elegante e profissional, com boas praticas de ux e ui design; 
 
 Foque em:
 - Identificar personas

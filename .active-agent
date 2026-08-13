@@ -1,7 +1,7 @@
 ﻿{
-    "template_path":  "D:\\Tiago\\Área de Trabalho\\Projetos\\agent-team-template\\scripts\\..\\templates\\solution-architect-prompt.md",
-    "agent":  "solution-architect",
-    "config_path":  "D:\\Tiago\\Área de Trabalho\\Projetos\\agent-team-template\\scripts\\..\\agents\\solution-architect\\config.json",
-    "name":  "Arquiteto de Soluções",
-    "activated_at":  "2026-06-28 18:07:41"
+    "template_path":  "C:\\Projetos\\Uso pessoal\\credenciais-nuxt\\scripts\\..\\templates\\product-owner-prompt.md",
+    "agent":  "product-owner",
+    "config_path":  "C:\\Projetos\\Uso pessoal\\credenciais-nuxt\\scripts\\..\\agents\\product-owner\\config.json",
+    "name":  "Product Owner",
+    "activated_at":  "2026-08-13 09:34:19"
 }

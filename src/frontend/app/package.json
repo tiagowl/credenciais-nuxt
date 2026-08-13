@@ -1,0 +1,37 @@
+{
+  "name": "credenciais-nuxt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema de gerenciamento de chaves (credenciais) — Nuxt 4 + Pinia + Tailwind + Prisma/PostgreSQL (Neon)",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "prisma generate --schema ../../../prisma/schema.prisma",
+    "typecheck": "nuxt typecheck",
+    "db:generate": "prisma generate --schema ../../../prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema ../../../prisma/schema.prisma",
+    "db:deploy": "prisma migrate deploy --schema ../../../prisma/schema.prisma",
+    "db:studio": "prisma studio --schema ../../../prisma/schema.prisma",
+    "db:seed": "prisma db execute --file ../../../prisma/seed.sql --schema ../../../prisma/schema.prisma",
+    "db:reset": "prisma migrate reset --schema ../../../prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^1.0.2",
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^17.4.2",
+    "nuxt": "^4.5.2",
+    "pinia": "^4.0.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.2.0",
+    "prisma": "^6.19.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.9"
+  }
+}

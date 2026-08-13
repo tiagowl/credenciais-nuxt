@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #f8fafc;
+  --surface-strong: #ffffff;
+  --surface-muted: #f1f5f9;
+  --ink: #0f172a;
+  --ink-soft: #64748b;
+  --line: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef2ff;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: #0f172a;
+  --surface-strong: #1e293b;
+  --surface-muted: #243244;
+  --ink: #f1f5f9;
+  --ink-soft: #94a3b8;
+  --line: #334155;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-soft: #1e1b4b;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #450a0a;
+  --success: #16a34a;
+  --success-soft: #052e16;
+  --warning: #d97706;
+  --warning-soft: #451a03;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+}
+
+body {
+  @apply bg-surface text-ink antialiased transition-colors duration-200;
+}
+
+::selection {
+  @apply bg-primary-soft text-primary;
+}
+
+input,
+textarea,
+select {
+  color-scheme: inherit;
+}
+
+.dark input:-webkit-autofill,
+.dark textarea:-webkit-autofill,
+.dark select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+  transition: background-color 99999s ease-in-out 0s;
+}

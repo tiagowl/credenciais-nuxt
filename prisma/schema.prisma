@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id               String     @id @default(cuid())
+  email            String     @unique
+  emailNormalizado String     @unique
+  senhaHash        String
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  conjuntos Conjunto[]
+  sessoes   Sessao[]
+}
+
+model Sessao {
+  token     String   @id
+  usuarioId String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+}
+
+model Conjunto {
+  id              String   @id @default(cuid())
+  usuarioId       String
+  nome            String
+  nomeNormalizado String
+  chaves          Chave[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, nomeNormalizado])
+  @@index([usuarioId])
+}
+
+model Chave {
+  id              String   @id @default(cuid())
+  conjuntoId      String
+  nome            String
+  nomeNormalizado String
+  valor           String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  conjunto Conjunto @relation(fields: [conjuntoId], references: [id], onDelete: Cascade)
+
+  @@unique([conjuntoId, nomeNormalizado])
+  @@index([conjuntoId])
+}
